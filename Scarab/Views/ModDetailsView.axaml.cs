@@ -43,7 +43,8 @@ public partial class ModDetailsView : ReactiveUserControl<ModPageViewModel>
                 }
             );
 
-        ViewModel.WhenAnyValue(x => x.SelectedModItem)
+        // TODO: x!?
+        ViewModel.WhenAnyValue(x => x!.SelectedModItem)
                  .Subscribe(
                      mod =>
                      {

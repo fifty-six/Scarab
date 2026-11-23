@@ -1,3 +1,5 @@
+using ReactiveUI.Reactive;
+
 namespace Scarab.Extensions;
 
 public static class ReactiveExtensions

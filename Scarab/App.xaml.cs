@@ -13,7 +13,7 @@ public class App : Application
         
         #if DEBUG
         this.AttachDevTools();
-        #endif
+#endif
     }
 
     public override void OnFrameworkInitializationCompleted()

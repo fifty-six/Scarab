@@ -5,7 +5,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:mock="clr-namespace:Scarab.Mock;assembly=Scarab"
              xmlns:ext="clr-namespace:Scarab.Extensions"
-             xmlns:i="clr-namespace:Projektanker.Icons.Avalonia;assembly=Projektanker.Icons.Avalonia"
+             xmlns:i="clr-namespace:Optris.Icons.Avalonia;assembly=Optris.Icons.Avalonia"
              xmlns:conv="clr-namespace:Scarab.Converters"
              xmlns:viewModels="clr-namespace:Scarab.ViewModels"
              xmlns:system="clr-namespace:System;assembly=System.Runtime"

@@ -12,6 +12,8 @@ using MsBox.Avalonia.Base;
 using MsBox.Avalonia.Dto;
 using MsBox.Avalonia.Enums;
 using MsBox.Avalonia.Models;
+using ReactiveUI.Primitives;
+using ReactiveUI.Reactive;
 
 namespace Scarab.ViewModels;
 
@@ -328,7 +330,7 @@ public partial class MainWindowViewModel : ViewModelBase, IActivatableViewModel
         _initialization = ReactiveCommand.CreateFromTask(OnInitialized);
 
         this.WhenActivated(
-            disposable => _initialization.Execute().Subscribe().DisposeWith(disposable)
+            disposable => disposable(_initialization.Execute().Subscribe(new AnonymousObserver<Unit>(_ => { })))
         );
     }
 

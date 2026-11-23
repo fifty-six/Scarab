@@ -1,3 +1,5 @@
+using System.Reactive.Disposables.Fluent;
+
 namespace Scarab.Views;
 
 public partial class MainWindow : ReactiveWindow<MainWindowViewModel>
@@ -8,7 +10,7 @@ public partial class MainWindow : ReactiveWindow<MainWindowViewModel>
 
         this.WhenActivatedVM((vm, d) =>
         {
-            vm.WhenAnyValue(x => x.Content).Subscribe(v =>
+            vm.WhenAnyValueUnsafe(x => x.Content).Subscribe(v =>
               {
                   if (v is not null)
                       ModListTab.Content = v;

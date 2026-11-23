@@ -5,7 +5,7 @@
         xmlns:scarab="clr-namespace:Scarab"
         xmlns:vm="clr-namespace:Scarab.ViewModels"
         xmlns:mock="clr-namespace:Scarab.Mock"
-        xmlns:i="clr-namespace:Projektanker.Icons.Avalonia;assembly=Projektanker.Icons.Avalonia"
+        xmlns:i="clr-namespace:Optris.Icons.Avalonia;assembly=Optris.Icons.Avalonia"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="Scarab.Views.PathWindow"
         Title="PathWindow"

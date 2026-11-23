@@ -3,11 +3,15 @@ using System.Diagnostics;
 using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
+using System.Reactive.Concurrency;
+using System.Reactive.Linq;
 using System.Text;
 using System.Text.Json;
 using MsBox.Avalonia;
 using MsBox.Avalonia.Dto;
 using MsBox.Avalonia.Enums;
+using ReactiveUI.Primitives.Reactive.Concurrency;
+using ReactiveUI.SourceGenerators;
 
 namespace Scarab.ViewModels;
 
@@ -61,25 +65,25 @@ public partial class ModPageViewModel : ViewModelBase
     [Notify("ProgressBarVisible")] 
     private bool _pbVisible;
 
-    [Notify] 
+    [Reactive] 
     private string? _search;
 
-    [Notify]
+    [Reactive]
     private ModItem? _selectedModItem;
 
-    [Notify] 
+    [Reactive] 
     private Tag _selectedTag = Tag.All;
     
-    [Notify] 
+    [Reactive] 
     private Func<ModItem, bool> _searchFilter = ConstTrue;
 
-    [Notify] 
+    [Reactive] 
     private Func<ModItem, bool> _selectionFilter = ConstTrue;
 
-    [Notify] 
+    [Reactive] 
     private Func<ModItem, bool> _tagFilter = ConstTrue;
 
-    [Notify]
+    [Reactive]
     private bool _updating;
 
     private readonly ILogger _logger;
@@ -88,6 +92,10 @@ public partial class ModPageViewModel : ViewModelBase
     public bool ApiOutOfDate => _mods.ApiInstall is InstalledState { Version: var v } && v.Major < _db.Api.Version;
     public bool CanUpdateAll => _items.Any(x => x.State is InstalledState { Updated: false }) && !_updating;
     public ReadOnlyObservableCollection<ModItem> FilteredItems => _filteredItems;
+    
+    private static readonly IComparer<ModItem> ModComparer = 
+        SortExpressionComparer<ModItem>.Ascending(m => m.State is InstalledState { Updated: false } ? -1 : 1)
+            .ThenByAscending(m => m.Name);
 
     public ModPageViewModel(ISettings settings, IModDatabase db, IInstaller inst, IModSource mods, ILogger logger, HttpClient hc)
     {
@@ -106,11 +114,23 @@ public partial class ModPageViewModel : ViewModelBase
 
         _filteredItems = new ReadOnlyObservableCollection<ModItem>(_items);
 
+        var combinedFilter = Observable.CombineLatest(
+            this.WhenAnyValue(x => x.SelectionFilter),
+            this.WhenAnyValue(x => x.TagFilter),
+            this.WhenAnyValue(x => x.SearchFilter),
+            (selection, tag, search) => new Func<ModItem, bool>(item => 
+                selection(item) && tag(item) && search(item)
+            )
+        );
+        
         cache.Connect()
-             .Filter(this.WhenAnyValue(x => x.SelectionFilter))
-             .Filter(this.WhenAnyValue(x => x.TagFilter))
-             .Filter(this.WhenAnyValue(x => x.SearchFilter))
-             .Sort(SortExpressionComparer<ModItem>.Ascending(x => ModToOrderedTuple(x)))
+            .ObserveOn(TaskPoolScheduler.Default) 
+            .Filter(combinedFilter)
+             // .Filter(this.WhenAnyValue(x => x.SelectionFilter))
+             // .Filter(this.WhenAnyValue(x => x.TagFilter))
+             // .Filter(this.WhenAnyValue(x => x.SearchFilter))
+             // .SortAndBind(out _filteredItems, ModComparer)
+            .ObserveOn(AvaloniaScheduler.Instance)
              .Bind(out _filteredItems)
              .Subscribe();
 
@@ -127,6 +147,7 @@ public partial class ModPageViewModel : ViewModelBase
         OnEnable = ReactiveCommand.CreateFromTask<ModItem>(OnEnableAsync);
         
         this.WhenAnyValue(x => x.Search)
+           // .Throttle(TimeSpan.FromMilliseconds(30))
             .Subscribe(
                 s => SearchFilter = m =>
                     string.IsNullOrEmpty(s) || m.Name.Contains(s, StringComparison.OrdinalIgnoreCase)

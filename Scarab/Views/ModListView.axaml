@@ -7,14 +7,23 @@
              xmlns:viewModels="clr-namespace:Scarab.ViewModels"
              xmlns:views="clr-namespace:Scarab.Views"
              xmlns:mock="clr-namespace:Scarab.Mock;assembly=Scarab"
+             xmlns:util="clr-namespace:Scarab.Util"
              mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="550"
              x:DataType="viewModels:ModPageViewModel"
              d:DataContext="{x:Static mock:MockModPageViewModel.DesignInstance}"
              Name="UserControl">
-    <ScrollViewer HorizontalScrollBarVisibility="Disabled">
-        <ListBox SelectedItem="{Binding SelectedModItem}"
-                 ItemsSource="{Binding FilteredItems}"
-                 Margin="15 0">
+    <Grid>
+    <util:ListBoxButBetter SelectedItem="{Binding SelectedModItem}"
+             ItemsSource="{Binding FilteredItems}"
+             Height="1200"
+             Margin="15 0">
+            
+            <ListBox.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <VirtualizingStackPanel CacheLength="2" />
+                </ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+            
             <ListBox.Styles>
                 <!-- Change the selected color to a grey instead of blue -->
                 <Style Selector="ListBoxItem:selected /template/ ContentPresenter">
@@ -23,14 +32,17 @@
                 <Style Selector="ListBoxItem">
                     <Setter Property="Padding" Value="0" />
                     <Setter Property="Margin" Value="0 1" />
+                    
+                    <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                    <Setter Property="VerticalAlignment" Value="Center"/>
                 </Style>
             </ListBox.Styles>
 
             <ItemsControl.ItemTemplate>
-                <DataTemplate DataType="models:ModItem">
+                <DataTemplate DataType="models:ModItem" x:DataType="models:ModItem">
                     <views:ModListItem />
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
-        </ListBox>
-    </ScrollViewer>
+        </util:ListBoxButBetter>
+        </Grid>
 </UserControl>

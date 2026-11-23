@@ -1,3 +1,4 @@
+using System.Reactive.Disposables.Fluent;
 using Avalonia.Controls.Metadata;
 
 namespace Scarab.Views;
@@ -8,10 +9,13 @@ public partial class ModListItem : ReactiveUserControl<ModItem>
     public ModListItem()
     {
         InitializeComponent();
-
+        
+        Log.Debug("among us!");
+        
         this.WhenActivatedVM((vm, d) =>
         {
-            vm.WhenAnyValue(x => x.State)
+            // TODO: not unsafe
+            vm.WhenAnyValueUnsafe(x => x.State)
               .Subscribe(OnStateChange)
               .DisposeWith(d);
         });

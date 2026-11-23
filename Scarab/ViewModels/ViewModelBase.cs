@@ -1,4 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
+using ReactiveUI.Reactive;
 
 namespace Scarab.ViewModels;
 

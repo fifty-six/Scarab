@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Reactive.Disposables.Fluent;
 using Avalonia.Controls.Notifications;
 using Avalonia.Input;
 // Resources is a field in Avalonia UserControls, so alias it for brevity

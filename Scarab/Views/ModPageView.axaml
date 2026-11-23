@@ -7,7 +7,7 @@
                                 xmlns:views="clr-namespace:Scarab.Views"
                                 xmlns:mock="clr-namespace:Scarab.Mock;assembly=Scarab"
                                 xmlns:ext="clr-namespace:Scarab.Extensions"
-                                xmlns:i="clr-namespace:Projektanker.Icons.Avalonia;assembly=Projektanker.Icons.Avalonia"
+                                xmlns:i="clr-namespace:Optris.Icons.Avalonia;assembly=Optris.Icons.Avalonia"
                                 xmlns:reactiveUi="http://reactiveui.net"
                                 xmlns:c="clr-namespace:Scarab.Converters"
                                 mc:Ignorable="d" d:DesignWidth="980" d:DesignHeight="550"
@@ -52,7 +52,7 @@
                         <TextBox
                             x:Name="Search"
                             Name="Search"
-                            Watermark="{ext:Localize XAML_SearchMark}"
+                            PlaceholderText="{ext:Localize XAML_SearchMark}"
                             BorderThickness="0"
                             Background="Transparent"
                             Text="{Binding Search}" />

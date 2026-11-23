@@ -1,4 +1,5 @@
-using Projektanker.Icons.Avalonia;
+using System.Reactive.Disposables.Fluent;
+using Optris.Icons.Avalonia;
 using ObservableExtensions = System.ObservableExtensions;
 
 namespace Scarab.Views;
